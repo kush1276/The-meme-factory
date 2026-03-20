@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Factory 😂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>😂 Meme Factory</h1>
+    </div>
+
+    <div class="nav-right">
+      <input type="text" placeholder="Search memes..." id="searchInput">
+
+      <select id="sortSelect">
+        <option value="">Sort</option>
+        <option value="az">A-Z</option>
+        <option value="za">Z-A</option>
+      </select>
+
+      <button id="darkModeToggle">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Skeleton -->
+  <div id="skeletonContainer" class="meme-container"></div>
+
+  <!-- Meme Container -->
+  <div id="memeContainer" class="meme-container" style="display:none;"></div>
+
+  <!-- Back to Top -->
+  <button id="topBtn">⬆</button>
+
+  <!-- Meme Creator Modal -->
+  <div id="memeModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal">&times;</span>
+
+      <div class="meme-preview">
+        <img id="previewImg">
+        <h2 id="topText"></h2>
+        <h2 id="bottomText"></h2>
+      </div>
+
+      <input type="text" id="topInput" placeholder="Top Text">
+      <input type="text" id="bottomInput" placeholder="Bottom Text">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

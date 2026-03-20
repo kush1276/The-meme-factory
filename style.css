@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root {
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --glass: rgba(255,255,255,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.25s ease;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  opacity: 0;
+  transition: background 0.4s ease;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  backdrop-filter: blur(20px);
+  background: var(--glass);
+}
+
+.nav-right {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Inputs */
+input, select, button {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  color: white;
+  border: none;
+}
+
+/* Custom select arrow */
+#sortSelect {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+/* Grid */
+.meme-container {
+  column-count: 4;
+  column-gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+@media(max-width: 900px){
+  .meme-container { column-count: 2; }
+}
+@media(max-width: 500px){
+  .meme-container { column-count: 1; }
+}
+
+/* Cards */
+.meme-card {
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--glass);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.meme-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meme-card img {
+  width: 100%;
+}
+
+.overlay {
+  padding: var(--space-sm);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.copy-btn, .favorite {
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.copy-btn:hover { background: #00ffcc; color: black; }
+.favorite:hover { background: red; }
+
+/* Skeleton */
+.skeleton-card {
+  height: 250px;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  background: linear-gradient(90deg,#222 25%,#333 50%,#222 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position:-200% 0; }
+  100% { background-position:200% 0; }
+}
+
+/* Modal */
+.modal {
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+}
+
+.meme-preview {
+  position:relative;
+}
+
+.meme-preview img {
+  width:300px;
+}
+
+.meme-preview h2 {
+  position:absolute;
+  cursor: grab;
+  color:white;
+  text-shadow: 2px 2px 5px black;
+}
+
+/* Back to top */
+#topBtn {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ff00ff;
+  padding:10px;
+  border-radius:50%;
+}
+
+/* 🌙 DARK MODE */
+body.dark {
+  background: #000 !important;
+}
+
+body.dark .navbar {
+  background: rgba(0,0,0,0.8);
+}
+
+body.dark input,
+body.dark select,
+body.dark button {
+  background: rgba(255,255,255,0.1);
+}
+
+#darkModeToggle.active {
+  background: #ff00ff;
+}
